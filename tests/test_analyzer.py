@@ -37,3 +37,7 @@ def test_line_numbers_and_evidence():
     findings = analyze_source("int a;\nCreateRemoteThread(x);\n")
     assert findings[0].line == 2
     assert "CreateRemoteThread" in findings[0].evidence
+
+def test_empty_source_is_clean():
+    assert analyze_source("") == []
+    assert analyze_source("   \n\n") == []
