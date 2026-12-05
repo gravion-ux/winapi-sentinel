@@ -32,3 +32,25 @@ tool drops cleanly into CI.
 ## License
 
 MIT
+
+## Scope and limitations
+
+- Static analysis only: scanned code is never executed, so runtime-only
+  behaviour (dynamically resolved APIs, encoded strings) can evade
+  detection.
+- Findings are triage evidence with file/line references, not proof of
+  malice; legitimate software uses some of the same APIs.
+- Scan code you own or are authorised to audit.
+
+## Tests
+
+```bash
+pip install -e .
+pytest
+```
+
+## Development
+
+CI and CodeQL run on every push and pull request. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and
+[SECURITY.md](SECURITY.md) for the security policy.
