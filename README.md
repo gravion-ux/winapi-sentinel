@@ -54,3 +54,21 @@ pytest
 CI and CodeQL run on every push and pull request. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and
 [SECURITY.md](SECURITY.md) for the security policy.
+
+## How it works
+
+The analyser tokenises C, C++, and Python source and matches sensitive
+Windows API calls against a pattern catalogue. Single calls are flagged
+on their own, and known multi-call sequences — such as the
+OpenProcess → VirtualAllocEx → WriteProcessMemory → CreateRemoteThread
+injection chain — are escalated as chain findings, because the sequence
+is stronger evidence than any one call. Every finding carries the file,
+line, matched API or chain, and a severity.
+
+## Output
+
+Findings print as a text report by default; `--json` emits structured
+records for tooling. The exit code is non-zero when a high or critical
+finding is present, so the scan can gate a CI job. The `examples/`
+directory contains a sample injection-pattern file that demonstrates
+the chain detection end to end.
