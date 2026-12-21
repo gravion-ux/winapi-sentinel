@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "winapi-sentinel"
-version = "1.0.0"
+version = "1.0.1"
 description = "Static triage for risky Windows API usage patterns"
 requires-python = ">=3.10"
 
